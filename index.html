@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+  </head>
+  <body>
+
+    <style>
+  *{padding: 0;margin: 0;box-sizing: border-box;}
+  body{width: 100%;height: 100vh;display: flex;justify-content: center;align-items: center;padding: 200px;}
+  .box{}
+
+  header{margin-bottom: 10px;display: flex;align-items: center;gap:10px;}
+  h1{text-align: center;margin-right: auto;}
+  .btn{position: relative;display: inline-block;padding: 8px 12px;background-color: #007bff;color: #fff;font-size: 14px;border: none;border-radius: 4px;cursor: pointer;overflow: hidden;}
+  .btn img{width: 16px;height: 16px;vertical-align: middle;margin-left: 8px;}
+  .uploadsvg-btn input[type="file"]{position: absolute;top: 0;left: 0;width: 100%;height: 100%;opacity: 0;cursor: pointer;}
+  
+  .circlesPath.hidden{display: none;}
+      
+  svg{height: auto;max-width:100%;max-height:100%;border:1px solid #ddd;box-shadow: 0 0 8px rgba(0,0,0,0.1);border-radius: 8px;}
+
+ 
+ </style>
+
+    <article class="box">
+      <header>
+        <h1>SVG Editor</h1>
+        <button class="toggleswitch-btn btn" onclick="SVGPath.togglePointsVisibility()">
+          Toggle Points
+          <img src="eye-solid-full.svg" alt="Toggle Points">
+        </button>
+        <button class="downloadsvg-btn btn" onclick="SVGPath.downloadSVG()">Download
+          <img src="download-solid-full.svg" alt="Download SVG"></button>
+        <button class="uploadsvg-btn btn">
+          Upload SVG
+          <img src="upload-solid-full.svg" alt="Upload SVG">
+          <input type="file" id="uploadsvg-input" accept=".svg" />
+        </button>
+      </header>
+      <svg id="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+          <path id="pathPoints"
+            d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z" />    
+          <path id="circlesPath" class="circlesPath" fill="red" stroke="transparent" stroke-width="0" />
+        </svg>
+
+      <!-- <svg id="svg" xmlns="http://www.w3.org/2000/svg" width="512" height="512"
+        xmlns:v="https://vecta.io/nano">
+        <path id="pathPoints"
+          d="M102.32 41.733l2.999-.014 9.869-.009 7.109-.02 19.259-.024 12.05-.011 39.921-.025h2.17 2.172l34.817-.047 35.841-.041 20.085-.026 18.906-.005 6.907-.015c20.465-.101 38.346 1.525 53.95 16.316 9.619 10.189 15.802 22.806 15.745 36.882l.003 2.361-.009 7.84v5.617l-.013 15.259-.008 15.943-.021 30.195-.022 34.374L384 277l2.959-.034 27.631-.225 14.205-.118 13.713-.097 5.227-.054 7.332-.039 2.173-.054c3.815.039 6.247.637 9.193 2.97 3.563 3.681 3.692 6.203 3.707 11.126l.017 3.449.003 3.787.015 3.987.024 10.843.012 6.787.027 21.27.051 24.482.033 18.961.025 11.304.01 10.662.027 5.714c-.081 17.036-4.737 31.407-16.685 43.802-10.411 9.552-23.42 14.585-37.547 14.611l-3.49.014-3.805-.001-4.065.011-11.154.016-12.038.022-29.065.039-13.702.015-45.577.039-11.821.006-2.968.001-47.554.066-48.872.054-27.419.036-23.36.02a1963.38 1963.38 0 0 0-11.902.017c-43.661.203-43.661.203-60.454-15.455-13.242-14.137-17.224-28.781-17.167-47.678l-.012-4.082-.004-11.144-.014-12.047-.012-23.575-.004-19.171-.002-2.76-.004-5.551-.003-52.021-.025-47.54-.024-48.869-.015-27.414-.001-23.339-.005-11.895.006-10.913-.018-5.768c.098-15.826 4.173-30.603 15.26-42.362C70.15 47.052 84.583 41.672 102.32 41.733zM75.187 73.5L73 76l-2.062 2.188c-7.111 10.322-7.087 21.536-7.071 33.614l-.007 3.881-.005 10.617-.01 11.469-.012 22.452-.006 18.257-.013 51.804v2.819 2.822l-.023 45.272-.02 46.526-.013 26.104-.004 22.227-.005 11.33.005 12.309-.016 3.58c.052 12.66 1.093 23.789 9.763 33.543L76 439l2.188 2.063c9.619 6.626 19.774 7.089 31.056 7.058l3.409.003 11.294-.009h8.102l17.435-.008 25.208-.012 40.901-.018 39.726-.021 2.475-.001 12.29-.004L372 448c-1.727-4.376-3.706-8.572-5.781-12.793-3.338-8.784-3.505-17.561-3.47-26.864l-.009-4.086.003-11.156-.008-12.06-.008-20.878-.025-30.221-.059-49.085-.002-2.965-.019-41.658-.001-2.964v-2.96l-.054-48.902-.014-30.137-.021-20.655-.002-11.907-.015-10.916.021-5.784c-.102-11.649-2.868-20.416-11.045-28.846-9.223-8.021-20.556-9.479-32.386-9.418l-2.861-.009c-3.136-.008-6.271-.002-9.407.005l-6.778-.011a7017.35 7017.35 0 0 0-18.353.001c-6.413.005-12.826 0-19.239-.003-11.458-.004-22.917.002-34.375.013-10.371.009-20.743.007-31.114-.002l-36.199-.009c-6.379.003-12.758.004-19.137-.003a6233.61 6233.61 0 0 0-17.998.01c-2.197.003-4.393.002-6.59-.003-22.513-.494-22.513-.494-41.863 9.765zM384 299l-.101 43.069-.05 23.113-.039 20.269-.022 7.718-.016 10.842-.022 3.195c.033 12.131 1.634 22.273 9.846 31.61 6.395 6.032 13.714 8.401 22.402 8.684 9.366-.315 16.434-3.045 23.246-9.527 8.604-9.677 9.065-21.566 8.981-33.962l.001-3.463-.033-11.216-.009-7.822-.043-18.412-.046-23.045L448 299h-64zM219 107c2.882 1.618 5.235 3.672 7.688 5.875l4.199 3.586 2.095 1.815c2.932 2.505 5.967 4.866 9.018 7.224l17.292 13.857c4.533 3.705 9.122 7.326 13.79 10.861 3.219 2.989 4.779 5.605 5.299 10.006l.007 3.689.016 2.047-.006 6.664.009 4.651-.016 9.734.011 12.458v9.6l.007 4.593-.021 6.425-.007 3.689c-.517 4.377-1.915 6.914-5.188 9.841-2.572 1.623-3.981 1.765-6.999 1.778l-2.923.034-3.186-.009-3.372.026-11.049.023-7.675.023-16.095.009a2615.88 2615.88 0 0 0-18.582.053l-17.899.037-7.605.029c-3.546.022-7.09.013-10.635-.005l-3.174.04c-4.614-.053-7.952-.099-11.636-3.069-3.602-3.941-3.509-6.015-3.589-11.296l-.035-2.09-.201-21.674-.123-10.271-.12-12.417-.068-4.719c-.291-13.839-.291-13.839 4.117-18.977 1.837-1.704 1.837-1.704 3.654-3.142l1.72-1.485c1.529-1.301 3.107-2.503 4.717-3.702l3.684-2.824 1.921-1.47c3.368-2.612 6.659-5.318 9.958-8.018 31.727-25.885 31.727-25.885 41-23.5zm-6 25l-23.965 19.143-1.855 1.521-1.918 1.648C183 156 183 156 179.863 157.538c-3.668 2.024-6.712 3.827-8.863 7.462-2.018 7.921-1.114 16.496-.75 24.563L171 213h85l.563-23 .248-7.215c.517-10.335.517-10.335-2.624-19.888-2.293-2.056-4.469-3.466-7.187-4.897-1.146-.886-2.274-1.794-3.379-2.73l-3.184-2.457-11.754-9.336-2.176-1.784-4.178-3.453-1.931-1.587-1.698-1.406c-1.816-1.331-3.663-2.295-5.701-3.246zm-21.864 144.725l3.833-.029 4.148.003 4.256-.013 8.922-.002 11.416-.034 8.792-.012 4.208-.016 5.894.006 3.384-.002c3.42.425 5.264 1.32 8.011 3.374 2.817 4.226 2.8 8.036 2 13-2.19 2.824-3.83 4.415-7 6-2.005.112-4.014.159-6.023.177l-3.833.039-4.163.022-2.115.012-11.085.045-11.439.085-8.805.038-4.216.035-5.909.016-3.393.018c-3.699-.598-5.339-1.924-8.018-4.488-2.289-3.269-2.472-6.07-2-10 3.474-6.23 6.043-8.245 13.136-8.275zm-1.261 106.646l4.113-.007 8.604.039 11.005.009 8.488.013 6.024-.007 3.711.048 3.258.019c3.649.643 5.306 1.93 7.921 4.515 1.629 3.825 2.178 6.094 1.375 10.188-1.454 2.974-2.821 4.723-5.375 6.813-3.107 1.036-5.31 1.145-8.57 1.177l-3.459.039-3.741.022-3.845.024-8.062.032-10.299.085-9.856.045-3.722.053c-10.641-.027-10.641-.027-15.446-4.479-2.005-2.869-2.266-4.987-1.937-8.437l.16-2.246c3.146-9.375 11.212-8.03 19.652-7.945zm73.441-53.646l3.217-.029 3.46.003 3.572-.013 7.479-.002 11.429-.046 7.27-.002 3.447-.028c10.089.059 10.089.059 14.81 3.391 2.824 4.236 2.667 8.025 2 13-1.796 2.934-2.944 4.472-6 6-1.821.116-3.647.17-5.472.193l-3.469.049-15.715.109-8.296.082-11.942.091-3.747.069c-9.546-.024-9.546-.024-12.624-2.984-2.571-3.866-3.155-7.006-2.734-11.608 3.119-6.354 6.414-8.241 13.316-8.275zM122.84 276.602l2.906-.009 6.08.016 9.289-.019 5.912.012 2.8-.018c4.843.053 8.3.171 12.172 3.417 2.413 3.97 3.363 6.743 2.375 11.25-1.844 5.029-1.844 5.029-4.375 6.75-2.741.914-4.453 1.145-7.284 1.193l-2.61.049-11.801.109-6.218.082-8.981.091-2.794.069c-4.395-.014-7.382-.17-10.886-2.982-3.091-3.327-3.394-5.093-3.597-9.461.313-3.915 2.086-5.983 4.67-8.756 3.954-2.2 7.891-1.82 12.342-1.791zm155.535 106.769l3.037-.007 6.344.039 9.697.001 6.172.029 2.923-.015c4.331.076 6.79.172 10.538 2.492 3.386 3.696 3.305 6.742 3.27 11.605C320 400 320 400 317.688 403.063c-3.342 2.409-5.77 3.06-9.788 3.115l-2.489.039-2.68.022-2.769.024-5.803.032-8.848.105-5.643.025-2.662.053c-5.499-.019-8.649-.797-13.006-4.479-2.005-2.869-2.266-4.987-1.937-8.437l.16-2.246c2.715-8.09 8.849-8.046 16.152-7.945zm-155.883-53.672l2.496-.013 5.22-.002 7.953-.046 5.082-.002 2.387-.028c4.842.04 8.189.69 12.371 3.391 2.824 4.236 2.667 8.025 2 13-1.796 2.934-2.944 4.472-6 6-1.331.114-2.667.169-4.003.193l-2.499.049-11.319.109-5.968.082-8.606.091-2.687.069c-4.493-.015-6.322-.123-9.966-2.984-2.848-3.803-3.382-6.917-2.953-11.608 3.846-7.834 8.32-8.31 16.492-8.301zm75.817 0l2.436-.013 5.091-.002 7.768-.046 4.955-.002 2.336-.028c5.641.048 8.835 1.277 12.918 5.079 1.751 3.41 1.848 6.61 1.188 10.313-3 5.5-3 5.5-6 7-5.795.286-11.592.314-17.393.35l-5.822.082-8.398.091-2.62.069c-4.441-.016-6.199-.145-9.8-2.984-2.865-3.799-3.396-6.912-2.966-11.608 3.807-7.755 8.208-8.31 16.309-8.301zm96.315-53.015l6.708-.046 4.285-.002 3.925-.009c3.693.398 5.537 1.125 8.458 3.372 2.817 4.226 2.8 8.036 2 13-2.19 2.824-3.83 4.415-7 6-4.513.259-9.029.271-13.548.295l-6.735.105-4.299.025-3.945.044c-4.025-.545-5.616-1.651-8.473-4.47-2.289-3.269-2.472-6.07-2-10 5.136-9.209 11.12-8.344 20.624-8.316zM119.75 383.371l2.229-.007 4.649.039 7.09.001 4.531.029 2.128-.015c4.793.114 7.251 1.192 10.622 4.581 1.743 3.487 1.581 7.196 1 11-1.914 3.576-4.093 5.698-8 7-4.236.25-8.472.271-12.714.295l-4.181.062-6.062.069-3.656.044c-4.058-.563-6.202-1.946-9.387-4.47-2.005-2.869-2.266-4.987-1.937-8.437l.16-2.246c2.242-6.681 7.094-8.067 13.527-7.945z" />
+        <path id="circlesPath" class="circlesPath" fill="red"
+          stroke="transparent" stroke-width="0" />
+      </svg> -->
+
+    </article>
+
+    <script>
+      
+      const SVGPath = {
+
+        svgEl: document.querySelector('#svg'),
+        pathPoints: document.querySelector('#pathPoints'),
+        circlesPath: document.querySelector('#circlesPath'),
+        uploadInput: document.getElementById('uploadsvg-input'),
+
+        pathData: null,
+        xyPoints: [],
+        r: 5,
+        activeIndex: -1,
+
+        collectPathPoints: function(){
+          console.log(SVGPath.pathPoints.getPointAtLength(18));
+          
+          SVGPath.pathData.forEach((pd, i)=>{
+            const t = pd.type;
+            const v = pd.values;
+
+            if(t === 'M' || t === 'L' || t === 'T'){
+              SVGPath.xyPoints.push({ type: t, x: parseFloat(v[0].toFixed(3)), y: parseFloat(v[1].toFixed(3)), rX: v[0], rY: v[1] });
+              return;
+            }
+
+            if(t === 'l' || t === 'm' || t === 't'){               
+              const x = v[0]+(SVGPath.xyPoints.at(-1).x);
+              const y = v[1]+SVGPath.xyPoints.at(-1).y;
+              SVGPath.xyPoints.push({ type: t, x: parseFloat(x.toFixed(3)), y: parseFloat(y.toFixed(3)), rX: v[0], rY: v[1] });
+              return;
+            }
+
+            if(t === 'C'){
+              const x1 = v[0];
+              const y1 = v[1];
+              const x2 = v[2];
+              const y2 = v[3];
+              const x3 = v[4];
+              const y3 = v[5];
+              SVGPath.xyPoints.push({ type: t, x: parseFloat(x1.toFixed(3)), y: parseFloat(y1.toFixed(3)), rX: x1, rY: y1 });
+              SVGPath.xyPoints.push({ type: t, x: parseFloat(x2.toFixed(3)), y: parseFloat(y2.toFixed(3)), rX: x2, rY: y2 });
+              SVGPath.xyPoints.push({ type: t, x: parseFloat(x3.toFixed(3)), y: parseFloat(y3.toFixed(3)), rX: x3, rY: y3 });
+              return;
+            }
+
+            if(t === 'c'){
+              const x1 = v[0]+(SVGPath.xyPoints.at(-1).x);
+              const y1 = v[1]+(SVGPath.xyPoints.at(-1).y);
+              const x2 = v[2]+(SVGPath.xyPoints.at(-1).x);
+              const y2 = v[3]+(SVGPath.xyPoints.at(-1).y);
+              const x3 = v[4]+(SVGPath.xyPoints.at(-1).x);
+              const y3 = v[5]+(SVGPath.xyPoints.at(-1).y);
+              SVGPath.xyPoints.push({ type: t, x: parseFloat(x1.toFixed(3)), y: parseFloat(y1.toFixed(3)), rX: v[0], rY: v[1] });
+              SVGPath.xyPoints.push({ type: t, x: parseFloat(x2.toFixed(3)), y: parseFloat(y2.toFixed(3)), rX: v[2], rY: v[3] });
+              SVGPath.xyPoints.push({ type: t, x: parseFloat(x3.toFixed(3)), y: parseFloat(y3.toFixed(3)), rX: v[4], rY: v[5] });
+              return;
+            }
+
+            if(t === 'S'){
+              const x1 = v[0];
+              const y1 = v[1];
+              const x2 = v[2];
+              const y2 = v[3];
+              SVGPath.xyPoints.push({ type: t, x: parseFloat(x1.toFixed(3)), y: parseFloat(y1.toFixed(3)), rX: x1, rY: y1 });
+              SVGPath.xyPoints.push({ type: t, x: parseFloat(x2.toFixed(3)), y: parseFloat(y2.toFixed(3)), rX: x2, rY: y2 });
+              return;
+            }
+
+            if(t === 's'){
+              const x1 = v[0]+(SVGPath.xyPoints.at(-1).x);
+              const y1 = v[1]+(SVGPath.xyPoints.at(-1).y);
+              const x2 = v[2]+(SVGPath.xyPoints.at(-1).x);
+              const y2 = v[3]+(SVGPath.xyPoints.at(-1).y);
+              SVGPath.xyPoints.push({ type: t, x: parseFloat(x1.toFixed(3)), y: parseFloat(y1.toFixed(3)), rX: v[0], rY: v[1] });
+              SVGPath.xyPoints.push({ type: t, x: parseFloat(x2.toFixed(3)), y: parseFloat(y2.toFixed(3)), rX: v[2], rY: v[3] });
+              return;
+            }
+
+            if(t === 'Q'){
+              const x1 = v[0];
+              const y1 = v[1];
+              const x2 = v[2];
+              const y2 = v[3];
+              SVGPath.xyPoints.push({ type: t, x: parseFloat(x1.toFixed(3)), y: parseFloat(y1.toFixed(3)), rX: x1, rY: y1 });
+              SVGPath.xyPoints.push({ type: t, x: parseFloat(x2.toFixed(3)), y: parseFloat(y2.toFixed(3)), rX: x2, rY: y2 });
+              return;
+            }
+
+            if(t === 'q'){
+              const x1 = v[0]+(SVGPath.xyPoints.at(-1).x);
+              const y1 = v[1]+(SVGPath.xyPoints.at(-1).y);
+              const x2 = v[2]+(SVGPath.xyPoints.at(-1).x);
+              const y2 = v[3]+(SVGPath.xyPoints.at(-1).y);
+              SVGPath.xyPoints.push({ type: t, x: parseFloat(x1.toFixed(3)), y: parseFloat(y1.toFixed(3)), rX: v[0], rY: v[1] });
+              SVGPath.xyPoints.push({ type: t, x: parseFloat(x2.toFixed(3)), y: parseFloat(y2.toFixed(3)), rX: v[2], rY: v[3] });
+              return;
+            }
+
+            if(t === 'H'){                  
+              const x1 = v[0];
+              const y1 = SVGPath.xyPoints.at(-1).y;
+              SVGPath.xyPoints.push({ type: t, x: parseFloat(x1.toFixed(3)), y: parseFloat(y1.toFixed(3)), rX: x1, rY: y1 });
+              return;
+            }
+
+            if(t === 'h'){                  
+              const x1 = v[0]+(SVGPath.xyPoints.at(-1).x);
+              const y1 = SVGPath.xyPoints.at(-1).y;
+              SVGPath.xyPoints.push({ type: t, x: parseFloat(x1.toFixed(3)), y: parseFloat(y1.toFixed(3)), rX: v[0], rY: v[1] });
+              return;
+            }
+
+            if(t === 'V'){                  
+              const x1 = SVGPath.xyPoints.at(-1).x;
+              const y1 = v[0];
+              SVGPath.xyPoints.push({ type: t, x: parseFloat(x1.toFixed(3)), y: parseFloat(y1.toFixed(3)), rX: x1, rY: y1 });
+              return;
+            }
+
+            if(t === 'v'){                  
+              const x1 = SVGPath.xyPoints.at(-1).x;
+              const y1 = v[0]+SVGPath.xyPoints.at(-1).y;
+              SVGPath.xyPoints.push({ type: t, x: parseFloat(x1.toFixed(3)), y: parseFloat(y1.toFixed(3)), rX: v[0], rY: v[1] });
+              return;
+            }
+
+            if(t === 'A' || t === 'a'){
+              const x1 = v[5];
+              const y1 = v[6];
+              SVGPath.xyPoints.push({ type: t, x: parseFloat(x1.toFixed(3)), y: parseFloat(y1.toFixed(3)) });
+              return;
+            }
+
+            if(t === 'Z' || t === 'z'){
+              //xyPoints.push({ type: t, x: null, y: null });
+              return;
+            }
+            
+          });
+        },
+
+        getPathCirclesD: function(){
+          let d = '';
+          SVGPath.xyPoints.forEach(xyp => {
+            const cx = Number(xyp.x);
+            const cy = Number(xyp.y);
+            // Move to center, then relative move left by r, then two arcs completing a circle.
+            d += `M ${cx} ${cy} m -${SVGPath.r} 0 a ${SVGPath.r} ${SVGPath.r} 0 1 0 ${2*SVGPath.r} 0 a ${SVGPath.r} ${SVGPath.r} 0 1 0 -${2*SVGPath.r} 0`;
+          });
+          return d;
+        },
+ 
+        updatepathCirclesToShape: function(){
+console.log(SVGPath.pathPoints.getPointAtLength(18));
+          let d = '';
+          let t = '';
+          
+          for(let i=0; i<SVGPath.xyPoints.length; i++) {
+            const xyp = SVGPath.xyPoints[i];
+                        
+            if(['M','m','L','l','H','h','V','v'].includes(xyp.type)) d += `${xyp.type} ${xyp.rX} ${xyp.rY} `;
+            if(xyp.type === 'c') {
+              const xyp1 = SVGPath.xyPoints[i];
+              const xyp2 = SVGPath.xyPoints[i++];
+              const xyp3 = SVGPath.xyPoints[i++];              
+              d += `c ${xyp1.rX} ${xyp1.rY} ${xyp2.rX} ${xyp2.rY} ${xyp3.rX} ${xyp3.rY} `;              
+            }
+          }
+          pathPoints.setAttribute('d', d);
+console.log(SVGPath.pathPoints.getPointAtLength(18));          
+        },
+
+        togglePointsVisibility: function(){
+          SVGPath.circlesPath.classList.toggle('hidden');
+        },
+
+        getClickedPointIndexFromEvent(event) {
+          // Convert mouse coordinates to SVG space
+          const pt = SVGPath.svgEl.createSVGPoint();
+          pt.x = event.clientX;
+          pt.y = event.clientY;
+          const svgP = pt.matrixTransform(SVGPath.svgEl.getScreenCTM().inverse());
+          const { x, y } = svgP;
+
+          // Loop through points to find which one was clicked
+          for (let i = 0; i < SVGPath.xyPoints.length; i++) {
+            const dx = SVGPath.xyPoints[i].x - x;
+            const dy = SVGPath.xyPoints[i].y - y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist <= SVGPath.r) return i; // clicked inside circle
+          }
+          return -1; // no match
+        },
+
+        uploadSVG: function(){
+          const file = e.target.files[0];
+          if(file && file.type === 'image/svg+xml'){
+            const reader = new FileReader();
+            reader.onload = function(evt){
+              const parser = new DOMParser();
+              const svgDoc = parser.parseFromString(evt.target.result, 'image/svg+xml');
+              const importedPath = svgDoc.querySelector('path');
+              if(importedPath){
+                pathPoints.setAttribute('d', importedPath.getAttribute('d'));
+                SVGPath.xyPoints.length = 0;
+                showPoints();            
+              }
+            };
+            reader.readAsText(file);
+          }
+        },
+
+        downloadSVG: function(){
+          circlesPath.style.opacity = '0';
+          const svgData = SVGPath.svgEl.outerHTML;
+          circlesPath.style.opacity = '1';
+          const blob = new Blob([svgData], { type: 'image/svg+xml' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'edited_image.svg';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        },
+
+        showPoints: function(){
+          SVGPath.pathData = SVGPath.pathPoints.getPathData();
+          SVGPath.collectPathPoints();
+          const pathCirclesD = SVGPath.getPathCirclesD();
+          circlesPath.setAttribute('d', pathCirclesD);
+        },
+      
+        events: function(){
+          SVGPath.svgEl.addEventListener('pointerdown', SVGPath.pointerDown);
+          SVGPath.svgEl.addEventListener('pointermove', SVGPath.pointerMove);
+          SVGPath.svgEl.addEventListener('pointerup', SVGPath.pointerUp);
+          SVGPath.uploadInput.addEventListener('change', SVGPath.uploadSVG);
+        },
+
+        pointerDown: function(e){
+          const rect = SVGPath.svgEl.getBoundingClientRect();        
+          SVGPath.activeIndex = SVGPath.getClickedPointIndexFromEvent(e);
+          if(SVGPath.activeIndex !== -1){
+            console.log('Clicked Point Index:', SVGPath.activeIndex);
+          } else {
+            console.log('No point clicked');
+          }
+        },
+
+        pointerMove: function(e){
+          let rect = SVGPath.svgEl.getBoundingClientRect();
+          if(SVGPath.activeIndex !== -1){
+            const pt = SVGPath.svgEl.createSVGPoint();
+            pt.x = e.clientX;
+            pt.y = e.clientY;
+            const svgP = pt.matrixTransform(SVGPath.svgEl.getScreenCTM().inverse());
+            const { x, y } = svgP;
+
+            // Update point position
+            Object.assign(SVGPath.xyPoints[SVGPath.activeIndex], { x, y });
+            SVGPath.xyPoints[SVGPath.activeIndex].rX = x;
+            SVGPath.xyPoints[SVGPath.activeIndex].rY = y;
+
+
+            // Re-render circles path
+            const updatedD = SVGPath.getPathCirclesD(SVGPath.xyPoints);
+            circlesPath.setAttribute('d', updatedD);
+            SVGPath.updatepathCirclesToShape();
+          }
+        },
+
+        pointerUp: function(){
+          SVGPath.activeIndex = -1;
+        },
+
+        init: function(){            
+            SVGPath.events();
+            SVGPath.showPoints();
+        },
+        
+      }
+
+      SVGPath.init();
+      
+  </script>
+
+  </body>
+</html>
