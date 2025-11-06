@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+  </head>
+  <body>
+
+    <style>
+  *{padding: 0;margin: 0;box-sizing: border-box;}
+  body{width: 100%;height: 100vh;display: flex;justify-content: center;align-items: center;padding: 200px;}
+  .box{width: 600px;}
+
+  header{margin-bottom: 10px;display: flex;justify-content: space-between;align-items: center;}
+  h1{text-align: center;}
+  .uploadsvg-btn{position: relative;display: inline-block;padding: 8px 12px;background-color: #007bff;color: #fff;font-size: 14px;border: none;border-radius: 4px;cursor: pointer;overflow: hidden;}
+  .uploadsvg-btn img{width: 16px;height: 16px;vertical-align: middle;margin-left: 8px;}
+  .uploadsvg-btn input[type="file"]{position: absolute;top: 0;left: 0;width: 100%;height: 100%;opacity: 0;cursor: pointer;}
+
+  svg{width: 100%; height: 400px; border:1px solid #ddd;box-shadow: 0 0 8px rgba(0,0,0,0.1);border-radius: 8px;}
+ </style>
+
+      <article class="box">
+        <header>
+          <h1>SVG Editor</h1>
+          <button class="uploadsvg-btn">
+             Upload SVG
+            <img src="upload-solid-full.svg" alt="Upload SVG">
+            <input type="file" id="uploadsvg-input" accept=".svg" />
+          </button>
+        </header>
+        <svg id="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+          <path id="pathPoints"
+            d="M 102.32 41.733 L 105.319 41.719 L 115.188 41.71 L 122.297 41.69 L 141.556 41.666 L 153.606 41.655 L 193.527 41.63 H 195.697 H 197.869 L 232.686 41.583 L 268.527 41.542 L 288.612 41.516 L 307.518 41.511 L 314.425 41.496 C 334.89 41.395 352.771 43.021 368.375 57.812 C 377.994 68.001 384.177 80.618 384.12 94.694 L 384.123 97.055 L 384.114 104.895 V 110.512 L 384.101 125.771 L 384.093 141.714 L 384.072 171.909 L 384.05 206.283 L 384 277 L 386.959 276.966 L 414.59 276.741 L 428.795 276.623 L 442.508 276.526 L 447.735 276.472 L 455.067 276.433 L 457.24 276.379 C 461.055 276.418 463.487 277.016 466.433 279.349 C 469.996 283.03 470.125 285.552 470.14 290.475 L 470.157 293.924 L 470.16 297.711 L 470.175 301.698 L 470.199 312.541 L 470.211 319.328 L 470.238 340.598 L 470.289 365.08 L 470.322 384.041 L 470.347 395.345 L 470.357 406.007 L 470.384 411.721 C 470.303 428.757 465.647 443.128 453.699 455.523 C 443.288 465.075 430.279 470.108 416.152 470.134 L 412.662 470.148 L 408.857 470.147 L 404.792 470.158 L 393.638 470.174 L 381.6 470.196 L 352.535 470.235 L 338.833 470.25 L 293.256 470.289 L 281.435 470.295 L 278.467 470.296 L 230.913 470.362 L 182.041 470.416 L 154.622 470.452 L 131.262 470.472 A 1963.38 1963.38 0 0 0 119.36 470.489 C 75.699 470.692 75.699 470.692 58.906 455.034 C 45.664 440.897 41.682 426.253 41.739 407.356 L 41.727 403.274 L 41.723 392.13 L 41.709 380.083 L 41.697 356.508 L 41.693 337.337 L 41.691 334.577 L 41.687 329.026 L 41.684 277.005 L 41.659 229.465 L 41.635 180.596 L 41.62 153.182 L 41.619 129.843 L 41.614 117.948 L 41.62 107.035 L 41.602 101.267 C 41.7 85.441 45.775 70.664 56.862 58.905 C 70.15 47.052 84.583 41.672 102.32 41.733 Z M 75.187 73.5 L 73 76 L 70.938 78.188 C 63.827 88.51 63.851 99.724 63.867 111.802 L 63.86 115.683 L 63.855 126.3 L 63.845 137.769 L 63.833 160.221 L 63.827 178.478 L 63.814 230.282 V 233.101 V 235.923 L 63.791 281.195 L 63.771 327.721 L 63.758 353.825 L 63.754 376.052 L 63.749 387.382 L 63.754 399.691 L 63.738 403.271 C 63.79 415.931 64.831 427.06 73.501 436.814 L 76 439 L 78.188 441.063 C 87.807 447.689 97.962 448.152 109.244 448.121 L 112.653 448.124 L 123.947 448.115 H 132.049 L 149.484 448.107 L 174.692 448.095 L 215.593 448.077 L 255.319 448.056 L 257.794 448.055 L 270.084 448.051 L 372 448 C 370.273 443.624 368.294 439.428 366.219 435.207 C 362.881 426.423 362.714 417.646 362.749 408.343 L 362.74 404.257 L 362.743 393.101 L 362.735 381.041 L 362.727 360.163 L 362.702 329.942 L 362.643 280.857 L 362.641 277.892 L 362.622 236.234 L 362.621 233.27 V 230.31 L 362.567 181.408 L 362.553 151.271 L 362.532 130.616 L 362.53 118.709 L 362.515 107.793 L 362.536 102.009 C 362.434 90.36 359.668 81.593 351.491 73.163 C 342.268 65.142 330.935 63.684 319.105 63.745 L 316.244 63.736 C 313.108 63.728 309.973 63.734 306.837 63.741 L 300.059 63.73 A 7017.35 7017.35 0 0 0 281.706 63.731 C 275.293 63.736 268.88 63.731 262.467 63.728 C 251.009 63.724 239.55 63.73 228.092 63.741 C 217.721 63.75 207.349 63.748 196.978 63.739 L 160.779 63.73 C 154.4 63.733 148.021 63.734 141.642 63.727 A 6233.61 6233.61 0 0 0 123.644 63.737 C 121.447 63.74 119.251 63.739 117.054 63.734 C 94.541 63.24 94.541 63.24 75.191 73.499 Z M 384 299 L 383.899 342.069 L 383.849 365.182 L 383.81 385.451 L 383.788 393.169 L 383.772 404.011 L 383.75 407.206 C 383.783 419.337 385.384 429.479 393.596 438.816 C 399.991 444.848 407.31 447.217 415.998 447.5 C 425.364 447.185 432.432 444.455 439.244 437.973 C 447.848 428.296 448.309 416.407 448.225 404.011 L 448.226 400.548 L 448.193 389.332 L 448.184 381.51 L 448.141 363.098 L 448.095 340.053 L 448 299 H 384 Z M 219 107 C 221.882 108.618 224.235 110.672 226.688 112.875 L 230.887 116.461 L 232.982 118.276 C 235.914 120.781 238.949 123.142 242 125.5 L 259.292 139.357 C 263.825 143.062 268.414 146.683 273.082 150.218 C 276.301 153.207 277.861 155.823 278.381 160.224 L 278.388 163.913 L 278.404 165.96 L 278.398 172.624 L 278.407 177.275 L 278.391 187.009 L 278.402 199.467 V 209.067 L 278.409 213.66 L 278.388 220.085 L 278.381 223.774 C 277.864 228.151 276.466 230.688 273.193 233.615 C 270.621 235.238 269.212 235.38 266.194 235.393 L 263.271 235.427 L 260.085 235.418 L 256.713 235.444 L 245.664 235.467 L 237.989 235.49 L 221.894 235.499 A 2615.88 2615.88 0 0 0 203.312 235.552 L 185.413 235.589 L 177.808 235.618 C 174.262 235.64 170.718 235.631 167.173 235.613 L 163.999 235.653 C 159.385 235.6 156.047 235.554 152.363 232.584 C 148.761 228.643 148.854 226.569 148.774 221.288 L 148.739 219.198 L 148.538 197.524 L 148.415 187.253 L 148.295 174.836 L 148.227 170.117 C 147.936 156.278 147.936 156.278 152.344 151.14 C 154.181 149.436 154.181 149.436 155.998 147.998 L 157.718 146.513 C 159.247 145.212 160.825 144.01 162.435 142.811 L 166.119 139.987 L 168.04 138.517 C 171.408 135.905 174.699 133.199 177.998 130.499 C 209.725 104.614 209.725 104.614 218.998 106.999 Z M 213 132 L 189.035 151.143 L 187.18 152.664 L 185.262 154.312 C 183 156 183 156 179.863 157.538 C 176.195 159.562 173.151 161.365 171 165 C 168.982 172.921 169.886 181.496 170.25 189.563 L 171 213 H 256 L 256.563 190 L 256.811 182.785 C 257.328 172.45 257.328 172.45 254.187 162.897 C 251.894 160.841 249.718 159.431 247 158 C 245.854 157.114 244.726 156.206 243.621 155.27 L 240.437 152.813 L 228.683 143.477 L 226.507 141.693 L 222.329 138.24 L 220.398 136.653 L 218.7 135.247 C 216.884 133.916 215.037 132.952 212.999 132.001 Z M 191.136 276.725 L 194.969 276.696 L 199.117 276.699 L 203.373 276.686 L 212.295 276.684 L 223.711 276.65 L 232.503 276.638 L 236.711 276.622 L 242.605 276.628 L 245.989 276.626 C 249.409 277.051 251.253 277.946 254 280 C 256.817 284.226 256.8 288.036 256 293 C 253.81 295.824 252.17 297.415 249 299 C 246.995 299.112 244.986 299.159 242.977 299.177 L 239.144 299.216 L 234.981 299.238 L 232.866 299.25 L 221.781 299.295 L 210.342 299.38 L 201.537 299.418 L 197.321 299.453 L 191.412 299.469 L 188.019 299.487 C 184.32 298.889 182.68 297.563 180.001 294.999 C 177.712 291.73 177.529 288.929 178.001 284.999 C 181.475 278.769 184.044 276.754 191.137 276.724 Z M 189.875 383.371 L 193.988 383.364 L 202.592 383.403 L 213.597 383.412 L 222.085 383.425 L 228.109 383.418 L 231.82 383.466 L 235.078 383.485 C 238.727 384.128 240.384 385.415 242.999 388 C 244.628 391.825 245.177 394.094 244.374 398.188 C 242.92 401.162 241.553 402.911 238.999 405.001 C 235.892 406.037 233.689 406.146 230.429 406.178 L 226.97 406.217 L 223.229 406.239 L 219.384 406.263 L 211.322 406.295 L 201.023 406.38 L 191.167 406.425 L 187.445 406.478 C 176.804 406.451 176.804 406.451 171.999 401.999 C 169.994 399.13 169.733 397.012 170.062 393.562 L 170.222 391.316 C 173.368 381.941 181.434 383.286 189.874 383.371 Z M 263.316 329.725 L 266.533 329.696 L 269.993 329.699 L 273.565 329.686 L 281.044 329.684 L 292.473 329.638 L 299.743 329.636 L 303.19 329.608 C 313.279 329.667 313.279 329.667 318 332.999 C 320.824 337.235 320.667 341.024 320 345.999 C 318.204 348.933 317.056 350.471 314 351.999 C 312.179 352.115 310.353 352.169 308.528 352.192 L 305.059 352.241 L 289.344 352.35 L 281.048 352.432 L 269.106 352.523 L 265.359 352.592 C 255.813 352.568 255.813 352.568 252.735 349.608 C 250.164 345.742 249.58 342.602 250.001 338 C 253.12 331.646 256.415 329.759 263.317 329.725 Z M 122.84 276.602 L 125.746 276.593 L 131.826 276.609 L 141.115 276.59 L 147.027 276.602 L 149.827 276.584 C 154.67 276.637 158.127 276.755 161.999 280.001 C 164.412 283.971 165.362 286.744 164.374 291.251 C 162.53 296.28 162.53 296.28 159.999 298.001 C 157.258 298.915 155.546 299.146 152.715 299.194 L 150.105 299.243 L 138.304 299.352 L 132.086 299.434 L 123.105 299.525 L 120.311 299.594 C 115.916 299.58 112.929 299.424 109.425 296.612 C 106.334 293.285 106.031 291.519 105.828 287.151 C 106.141 283.236 107.914 281.168 110.498 278.395 C 114.452 276.195 118.389 276.575 122.84 276.604 Z M 278.375 383.371 L 281.412 383.364 L 287.756 383.403 L 297.453 383.404 L 303.625 383.433 L 306.548 383.418 C 310.879 383.494 313.338 383.59 317.086 385.91 C 320.472 389.606 320.391 392.652 320.356 397.515 C 320 400 320 400 317.688 403.063 C 314.346 405.472 311.918 406.123 307.9 406.178 L 305.411 406.217 L 302.731 406.239 L 299.962 406.263 L 294.159 406.295 L 285.311 406.4 L 279.668 406.425 L 277.006 406.478 C 271.507 406.459 268.357 405.681 264 401.999 C 261.995 399.13 261.734 397.012 262.063 393.562 L 262.223 391.316 C 264.938 383.226 271.072 383.27 278.375 383.371 Z M 122.492 329.699 L 124.988 329.686 L 130.208 329.684 L 138.161 329.638 L 143.243 329.636 L 145.63 329.608 C 150.472 329.648 153.819 330.298 158.001 332.999 C 160.825 337.235 160.668 341.024 160.001 345.999 C 158.205 348.933 157.057 350.471 154.001 351.999 C 152.67 352.113 151.334 352.168 149.998 352.192 L 147.499 352.241 L 136.18 352.35 L 130.212 352.432 L 121.606 352.523 L 118.919 352.592 C 114.426 352.577 112.597 352.469 108.953 349.608 C 106.105 345.805 105.571 342.691 106 338 C 109.846 330.166 114.32 329.69 122.492 329.699 Z M 198.309 329.699 L 200.745 329.686 L 205.836 329.684 L 213.604 329.638 L 218.559 329.636 L 220.895 329.608 C 226.536 329.656 229.73 330.885 233.813 334.687 C 235.564 338.097 235.661 341.297 235.001 345 C 232.001 350.5 232.001 350.5 229.001 352 C 223.206 352.286 217.409 352.314 211.608 352.35 L 205.786 352.432 L 197.388 352.523 L 194.768 352.592 C 190.327 352.576 188.569 352.447 184.968 349.608 C 182.103 345.809 181.572 342.696 182.002 338 C 185.809 330.245 190.21 329.69 198.311 329.699 Z M 294.624 276.684 L 301.332 276.638 L 305.617 276.636 L 309.542 276.627 C 313.235 277.025 315.079 277.752 318 279.999 C 320.817 284.225 320.8 288.035 320 292.999 C 317.81 295.823 316.17 297.414 313 298.999 C 308.487 299.258 303.971 299.27 299.452 299.294 L 292.717 299.399 L 288.418 299.424 L 284.473 299.468 C 280.448 298.923 278.857 297.817 276 294.998 C 273.711 291.729 273.528 288.928 274 284.998 C 279.136 275.789 285.12 276.654 294.624 276.682 Z M 119.75 383.371 L 121.979 383.364 L 126.628 383.403 L 133.718 383.404 L 138.249 383.433 L 140.377 383.418 C 145.17 383.532 147.628 384.61 150.999 387.999 C 152.742 391.486 152.58 395.195 151.999 398.999 C 150.085 402.575 147.906 404.697 143.999 405.999 C 139.763 406.249 135.527 406.27 131.285 406.294 L 127.104 406.356 L 121.042 406.425 L 117.386 406.469 C 113.328 405.906 111.184 404.523 107.999 401.999 C 105.994 399.13 105.733 397.012 106.062 393.562 L 106.222 391.316 C 108.464 384.635 113.316 383.249 119.749 383.371 Z" />    
+          <path id="circlesPath" fill="red" stroke="transparent" stroke-width="0" />
+        </svg>
+
+        
+      </article>      
+
+    <script>
+
+      const SVGPath = {
+
+        svgEl: document.querySelector('#svg'),
+        pathPoints: document.querySelector('#pathPoints'),
+        circlesPath: document.querySelector('#circlesPath'),
+        uploadInput: document.getElementById('uploadsvg-input'),        
+        
+        xyPoints: [],
+        activeIndex: -1,
+        r: 5,
+
+        getCirclesPathD: function() {
+          if (!Array.isArray(SVGPath.xyPoints) || SVGPath.xyPoints.length === 0) {
+            throw new Error('points must be a non-empty array of {x,y} objects');
+          }
+
+          // Build 'd' by joining subpaths for each point.
+          const d = SVGPath.xyPoints.map(p => {
+            const cx = Number(p.x);
+            const cy = Number(p.y);
+            // Move to center, then relative move left by r, then two arcs completing a circle.
+            return `M ${cx} ${cy} m -${this.r} 0 a ${this.r} ${this.r} 0 1 0 ${2*this.r} 0 a ${this.r} ${this.r} 0 1 0 -${2*this.r} 0`;
+          }).join(' ');
+
+          return d;
+        },
+        
+        getClickedPointIndexFromEvent: function(event) {          
+          
+          // Convert mouse coordinates to SVG space
+          const pt = svg.createSVGPoint();
+          pt.x = event.clientX;
+          pt.y = event.clientY;
+          const svgP = pt.matrixTransform(svg.getScreenCTM().inverse());
+          const { x, y } = svgP;
+
+          // Loop through points to find which one was clicked
+          for (let i = 0; i < SVGPath.xyPoints.length; i++) {
+            const dx = SVGPath.xyPoints[i].x - x;
+            const dy = SVGPath.xyPoints[i].y - y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist <= SVGPath.r) return i; // clicked inside circle
+          }
+          return -1; // no match
+        },
+
+        checkCharType: function(char) {
+          if(char >= 'A' && char <= 'Z') return 'alphabet';
+          if(char >= 'a' && char <= 'z') return 'alphabet';
+          if(!isNaN(char)) return 'number';
+          return 'other';      
+        },
+
+        updatepathCirclesToShape: function(pathEl) {
+
+          let pathD = '';        
+
+          for(let i = 0; i < SVGPath.xyPoints.length; i++) {
+            const pt = SVGPath.xyPoints[i];
+
+            if(pt.type === 'C' || pt.type === 'S') {
+              pathD += `${pt.type} ${pt.x} ${pt.y} ${SVGPath.xyPoints[i + 1].x} ${SVGPath.xyPoints[i + 1].y} ${SVGPath.xyPoints[i + 2].x} ${SVGPath.xyPoints[i + 2].y} `;
+              i += 2;
+              continue;
+            }
+
+            if(pt.type === 'Q' || pt.type === 'T') {
+              pathD += `${pt.type} ${pt.x} ${pt.y} ${SVGPath.xyPoints[i + 1].x} ${SVGPath.xyPoints[i + 1].y} `;
+              i += 1;
+              continue;
+            }
+            
+            pathD += `${pt.type} ${pt.x} ${pt.y} `;
+          }
+
+          SVGPath.pathPoints.setAttribute('d', pathD.trim());
+          
+        },        
+        
+        setXYPoints: function(){
+          SVGPath.pathData = SVGPath.pathPoints.getPathData();          
+          
+          SVGPath.pathData.forEach((p,i)=>{
+            if(p.values.length == 1) this.xyPoints.push({ type: p.type, x:p.values[0], y:p.values[0], });
+            if(p.values.length == 2) this.xyPoints.push({ type: p.type, x:p.values[0], y:p.values[1], });
+            if(p.values.length == 6) {
+              this.xyPoints.push(
+                { type: p.type, x:p.values[0], y:p.values[1], },
+                { type: p.type, x:p.values[2], y:p.values[3], },
+                { type: p.type, x:p.values[4], y:p.values[5], }
+              );
+            }            
+                       
+          })  
+        },        
+
+        showPoints: function(){         
+          SVGPath.setXYPoints();            
+          const pathCirclesD = this.getCirclesPathD();          
+          circlesPath.setAttribute('d', pathCirclesD);
+        },
+
+        events: function(){
+          SVGPath.svgEl.addEventListener('pointerdown', SVGPath.pointerDown);
+          SVGPath.svgEl.addEventListener('pointermove', SVGPath.pointerMove);
+          SVGPath.svgEl.addEventListener('pointerup', SVGPath.pointerUp);
+        },
+
+        pointerDown: function(e){
+          const rect = SVGPath.svgEl.getBoundingClientRect();        
+          SVGPath.activeIndex = SVGPath.getClickedPointIndexFromEvent(e);
+          if(SVGPath.activeIndex !== -1){
+            console.log('Clicked Point Index:', SVGPath.activeIndex);
+          } else {
+            console.log('No point clicked');
+          }
+        },
+      
+        pointerMove: function(e){
+          let rect = SVGPath.svgEl.getBoundingClientRect();
+          if(SVGPath.activeIndex !== -1){
+            const pt = SVGPath.svgEl.createSVGPoint();
+            pt.x = e.clientX;
+            pt.y = e.clientY;
+            const svgP = pt.matrixTransform(SVGPath.svgEl.getScreenCTM().inverse());
+            const { x, y } = svgP;
+
+            // Update point position
+            Object.assign(SVGPath.xyPoints[SVGPath.activeIndex], { x, y });
+
+            // Re-render circles path
+            const updatedD = SVGPath.getCirclesPathD(SVGPath.xyPoints, 8, { fill: '#f88', stroke: '#b00', 'stroke-width': 1 });
+            circlesPath.setAttribute('d', updatedD);
+            SVGPath.updatepathCirclesToShape();
+          }
+        },
+
+        pointerUp: function(){
+          SVGPath.activeIndex = -1;
+        },
+
+        uploadSVG: function(){
+          const file = e.target.files[0];
+          if(file && file.type === 'image/svg+xml'){
+            const reader = new FileReader();
+            reader.onload = function(evt){
+              const parser = new DOMParser();
+              const svgDoc = parser.parseFromString(evt.target.result, 'image/svg+xml');
+              const importedPath = svgDoc.querySelector('path');
+              if(importedPath){
+                pathSVGPath.xyPoints.setAttribute('d', importedPath.getAttribute('d'));                               
+              }
+            };
+            reader.readAsText(file);
+          }
+        },
+      
+        init: function(){
+          SVGPath.showPoints();
+          SVGPath.events();
+        }
+      }
+
+      SVGPath.init();
+  </script>
+
+  </body>
+</html>
